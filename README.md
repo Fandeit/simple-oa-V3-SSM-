@@ -54,6 +54,7 @@
 
 ## 三、项目目录结构
 
+```
 ssm-oa
 ├── src
 │   ├── main
@@ -74,6 +75,8 @@ ssm-oa
 │           └── jsp            所有 JSP 页面
 ├── pom.xml                    Maven 依赖配置
 └── README.md                  项目说明文档
+```
+
 
 
 ## 四、数据库初始化
