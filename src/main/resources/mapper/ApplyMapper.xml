@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oa.dao.ApplyDao">
+
+    <resultMap id="applyMap" type="com.oa.entity.Apply">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="reason" property="reason"/>
+        <result column="applicant_username" property="applicantUsername"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!-- 新增申请 -->
+    <insert id="insertApply" parameterType="com.oa.entity.Apply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO apply(title, reason, applicant_username)
+        VALUES (#{title}, #{reason}, #{applicantUsername})
+    </insert>
+
+    <!-- 按状态查询，空状态查全部 -->
+    <select id="findByStatus" resultMap="applyMap">
+        SELECT id, title, reason, applicant_username, status, create_time
+        FROM apply
+        <where>
+            <if test="status != null and status != ''">
+                status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+
+    <!-- 更新审批状态 -->
+    <update id="updateStatus">
+        UPDATE apply
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+</mapper>
