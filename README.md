@@ -88,7 +88,7 @@ CREATE DATABASE ssm_oa DEFAULT CHARACTER SET utf8mb4;
 USE ssm_oa;
 
     
-2. 创建数据表
+### 2. 创建数据表
 
 ### 用户表
 CREATE TABLE sys_user (
@@ -119,7 +119,7 @@ CREATE TABLE apply (
 );
 
 
-3. 创建测试账号
+### 3. 创建测试账号
 管理员账号（拥有审批权限）
 INSERT INTO sys_user(username, password, name, role)
 VALUES ('admin', '123456', '管理员', 'admin');
